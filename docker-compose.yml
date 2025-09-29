@@ -1,0 +1,9 @@
+name : django-assignemnt-v1
+services :
+  app:
+    image: django-assignment-v1
+    container_name: django-assignemnt-v1-container
+    ports:
+      - "8001:8000"
+    volumes:
+      - .:/app

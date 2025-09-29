@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1 class="text-3xl">Buy Item</h1>
+    <div class="border p-4 m-2 w-1/3 rounded-xl">
+        <h2 class="text-xl font-bold">{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p class="mb-3 text-green-600 font-semibold">${{ product.price }}</p>
+        <form method="post" action="">
+            {% csrf_token %}
+            <label for="quantity" class="font-semibold">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ product.stock }}" class="border p-1 rounded ml-2 w-16">
+            <button type="submit" class="p-2 rounded-xl font-bold bg-green-800 text-white ml-4">Purchase</button>
+        </form>
+    </div>
+</body>
+</html>

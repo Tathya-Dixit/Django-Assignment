@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1 class="text-3xl">Products</h1>
+    <div class="flex">
+        {% for product in products %}
+            <div class="border p-4 m-2 w-1/3 rounded-xl">
+                <h2 class="text-xl font-bold">{{ product.name }}</h2>
+                <p>{{ product.description }}</p>
+                <p class="mb-3 text-green-600 font-semibold">${{ product.price }}</p>
+                <a class="p-2 rounded-xl font-bold bg-green-800 text-white" href="{% url 'buy_product' product.id%}">Buy Now</a>
+            </div>
+        {% empty %}
+            <p>No products available.</p>
+        {% endfor %}
+    </div>
+    <h1 class="text-3xl">Orders</h1>
+    <div class="flex">
+        {% for order in orders %}
+            <div class="border p-4 m-2 w-1/3 rounded-xl">
+                <h2 class="text-xl font-bold">Order ID: {{ order.id }}</h2>
+                <p>Product: {{ order.product.name }}</p>
+                <p>Quantity: {{ order.quantity }}</p>
+                <p class="mb-3 text-green-600 font-semibold">Total Price: ${{ order.total_price }}</p>
+                <p class="mb-3 text-blue-600 font-semibold">Status: {{ order.status }}</p>
+            </div>
+        {% empty %}
+            <p>No orders placed yet.</p>
+        {% endfor %}
+    </div>
+</body>
+</html>
